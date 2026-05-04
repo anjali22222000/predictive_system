@@ -105,4 +105,5 @@ os.chdir(os.path.join(ROOT, 'app'))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
 from app.app import app
-app.run(debug=False, port=args.port, host='127.0.0.1')
+port = int(os.environ.get('PORT', args.port))
+app.run(debug=False, port=port, host='0.0.0.0')
