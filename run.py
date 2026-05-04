@@ -16,7 +16,7 @@ RAW_CSV   = os.path.join(ROOT, 'data', 'student_dataset.csv')
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--retrain', action='store_true', help='Force retrain model')
-parser.add_argument('--port', type=int, default=5000, help='Port number (default 5000)')
+parser.add_argument('--port', type=int, default=int(os.environ.get('PORT', 5000)), help='Port number (default 5000)')
 args = parser.parse_args()
 
 print()
@@ -105,4 +105,4 @@ os.chdir(os.path.join(ROOT, 'app'))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
 from app.app import app
-app.run(debug=False, port=args.port, host='127.0.0.1')
+app.run(debug=False, port=args.port, host='0.0.0.0')
