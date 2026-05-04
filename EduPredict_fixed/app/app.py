@@ -16,7 +16,7 @@ from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 
 # Fix paths so imports work from any working directory
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR  = os.path.join(BASE_DIR, 'src')
 sys.path.insert(0, SRC_DIR)
 
@@ -285,6 +285,8 @@ def health():
     })
 
 
+import os
+
 if __name__ == '__main__':
-    print(f"EduPredict running at http://127.0.0.1:5000")
-    app.run(debug=True, port=5000, host='127.0.0.1')
+    print("EduPredict running...")
+    app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 10000)))
